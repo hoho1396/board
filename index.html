@@ -1427,10 +1427,10 @@ const tClose=()=>$('tov').classList.add('hid');
 $('clkCard').addEventListener('click',e=>{if(e.target.closest('button')||document.body.classList.contains('layedit'))return;if(!e.target.closest('.cmain'))return;tOpen()});
 $('tovClose').addEventListener('click',tClose);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tov').classList.contains('hid'))tClose()});
-setInterval(()=>{if(!tf)return;let d;try{d=tf.contentDocument}catch(e){return}if(!d)return;const st=d.getElementById('stage'),tm=d.getElementById('time'),dn=d.getElementById('done');if(!st||!tm)return;
+setInterval(()=>{if(!tf)return;let d;try{d=tf.contentDocument}catch(e){return}if(!d)return;let pw=null;try{pw=window.documentPictureInPicture&&documentPictureInPicture.window}catch(e){}const pd=pw&&pw.document.getElementById('stage')?pw.document:null;if(pd&&!$('tov').classList.contains('hid'))tClose();const D=pd||d;const st=D.getElementById('stage'),tm=D.getElementById('time'),dn=D.getElementById('done');if(!st||!tm)return;
 const run=st.classList.contains('run'),done=!!(dn&&dn.classList.contains('on')),st2=(d.getElementById('status')||{}).textContent||'';const b=$('tmBadge');
 const show=run||st2==='멈춤';b.classList.toggle('hid',!show);b.classList.toggle('run',run);if(show)b.textContent=(run?'':'⏸ ')+tm.textContent.trim();
-if(done&&!tWasDone&&$('tov').classList.contains('hid'))tOpen();tWasDone=done},500);}
+if(done&&!tWasDone&&!pd&&$('tov').classList.contains('hid'))tOpen();tWasDone=done},500);}
 const tick=()=>{const d=new Date();if(!$('mov').classList.contains('hid')&&d.getHours()===8&&d.getMinutes()===58&&d.getSeconds()<2)movClose();if(Date.now()-lastAct>180000){viewOff=0;if(!$('sov').classList.contains('hid'))sovClose();if(rView!=='hlp')setR('hlp');if(calOff||mealOff){calOff=0;mealOff=0;lastDay=''}}const v=vd(),past=viewOff!==0;const rs=status(d);let st=past?{type:'off',ps:periods(v),past:true,weekend:!wkday(v)}:rs;
 if(C.manualEnd&&Date.now()>=C.manualEnd){C.manualEnd=0;saveC()}
 if(rs.type==='brk'&&brkSkip&&Date.now()-brkSkip<rs.left*1000+1000)rs.type='skip';else if(rs.type!=='brk')brkSkip=0;

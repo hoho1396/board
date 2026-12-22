@@ -29,13 +29,15 @@
 [data-kid=violet]{--bg:#f0f0fa;--m1:#dcd9fb;--m2:#e6f5ee;--m3:#fbe6ea;--onbg:#1d1b33;--ink:#1d1b33;--soft:#666480;--g1:#6c5ce7;--g2:#9d8cff;--track:color-mix(in srgb,#1d1b33 7%,transparent);--sh:color-mix(in srgb,#6c5ce7 30%,transparent);--t1:#e3dfff;--t2:#fff0d6;--t3:#ffe1e6;--t4:#dcf3ea;--t5:#ebebf7;--pbtn:#6c5ce7;--pink:#fff}
 [data-kid=skyforest]{--bg:#a9d2de;--m1:#cbe7ee;--m2:#94c4d4;--m3:#d9efe9;--onbg:#0f4646;--ink:#0f4646;--soft:#4c7b7e;--g1:#2c8c88;--g2:#7fbac2;--track:rgba(15,70,70,.08);--sh:rgba(20,80,90,.25);--t1:#d2edf1;--t2:#fde7b0;--t3:#ffd8cc;--t4:#d5ecd1;--t5:#e2f2f5;--pbtn:#6aa6b2;--pink:#fff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .6s}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-ui,"Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕",system-ui,sans-serif);-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .6s}
 h1,h2,.big{font-weight:700;letter-spacing:-.02em}
 button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;background:var(--track);color:var(--ink);font-size:15px;transition:transform .15s cubic-bezier(.3,.7,.4,1.4),background-color .2s,box-shadow .2s,opacity .2s}
 button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 button:active{transform:scale(.95)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--g1);outline-offset:2px}
 input,select{font:inherit;font-size:16px}
+#time,.time.editor{font-family:var(--f-num,inherit)}
+#done .big{font-family:var(--f-msg,inherit)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -52,7 +54,9 @@ header .row{display:flex;flex-wrap:wrap;gap:8px}
 .glassbtn{display:inline-flex;align-items:center;gap:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 20px -12px var(--sh)}
 .glassbtn:hover{background:var(--card);box-shadow:0 10px 26px -12px var(--sh)}
 .glassbtn svg{width:18px;height:18px}
-.pinbtn{background:var(--ink);color:var(--bg);box-shadow:0 10px 26px -14px var(--sh)}
+.pinic{width:18px;height:18px;flex:none}
+.pinbtn{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--bg);box-shadow:0 10px 26px -14px var(--sh)}
+.pinbtn[aria-pressed=true]{outline:2px solid var(--g1);outline-offset:2px}
 .pinbtn:hover{background:var(--ink);opacity:.9}
 .note{max-width:1240px;margin:6px auto 0;padding:0 24px;color:var(--soft);font-size:14px;min-height:1.4em;position:relative;z-index:1}
 /* 배경: 천천히 움직이는 빛 */
@@ -78,7 +82,7 @@ header .row{display:flex;flex-wrap:wrap;gap:8px}
 </div>
 <header>
   <div class="brand"><i aria-hidden="true"></i><h1>우리 반 타이머</h1></div>
-  <div class="row"><button class="glassbtn" id="setBtn" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>설정</button><button class="pinbtn" id="pinBtn">작은 창으로 띄우기</button></div>
+  <div class="row"><button class="glassbtn" id="setBtn" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>설정</button><button class="pinbtn" id="pinBtn" title="다른 화면 위에 고정해서 띄워요" aria-pressed="false"><svg class="pinic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/></svg><span id="pinTxt">화면 위에 고정</span></button></div>
 </header>
 <p class="note" id="note"></p>
 
@@ -353,7 +357,7 @@ main{max-width:1240px;margin:0 auto;padding:6px 24px 28px}
 #stage.pip .go{min-height:42px;min-width:0;padding:0 22px;font-size:15px}
 #stage.pip #pauseBtn{min-height:42px;font-size:14px;padding:0 14px}
 #stage.pip :is(#resetBtn,#zeroBtn),#stage.pip #unpinBtn{min-height:42px;font-size:14px}
-#stage.pip .unpin{display:inline-flex;align-items:center}
+#stage.pip .unpin{display:inline-flex;align-items:center;gap:6px}
 #stage.pip #done .big{font-size:min(9vw,44px)}
 .ui-pastel #stage.pip .tools{display:flex;width:auto}.ui-pastel #stage.pip .setter{padding:4px;border-radius:16px}.ui-pastel #stage.pip .setter .step{min-height:36px;min-width:52px}.ui-pastel #stage.pip .go,.ui-pastel #stage.pip :is(#resetBtn,#zeroBtn),.ui-pastel #stage.pip #unpinBtn{min-height:42px}
 </style>
@@ -421,7 +425,7 @@ main{max-width:1240px;margin:0 auto;padding:6px 24px 28px}
         <button id="pauseBtn" class="pausebtn">일시정지</button>
         <button id="resetBtn">되돌리기</button>
         <button id="zeroBtn">초기화</button>
-        <button class="unpin" id="unpinBtn">고정 해제</button>
+        <button class="unpin" id="unpinBtn" title="고정을 풀고 원래 화면으로 돌아가요"><svg class="pinic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3z"/><path d="M12 14v7"/><path d="M3 3l18 18"/></svg>고정 해제</button>
       </div>
       <div class="tools">
         <div class="seg quick" id="quick"></div>
@@ -452,6 +456,17 @@ main{max-width:1240px;margin:0 auto;padding:6px 24px 28px}
 .tabs button{flex:1;min-height:38px;font-size:14px;color:var(--soft);background:transparent}
 .tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px var(--sh)}
 .sets .card[hidden]{display:none}
+.fontrows{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--track)}
+.frow b{font-size:13.5px}
+.frow select{height:38px;border:1px solid var(--edge);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink);font-size:14px}
+.frow .fprev{grid-column:1/-1;font-size:22px;line-height:1.3;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fontup{justify-content:flex-start;gap:10px;margin-top:10px}
+.fontup label.up{min-height:38px;padding:0 16px;font-size:13.5px}
+#fontList{margin-top:8px}
+#fontList:empty{display:none}
+.pipsz{display:flex;width:100%}.pipsz button{flex:1;min-height:40px;font-size:13.5px;color:var(--soft);background:transparent;line-height:1.15}.pipsz button small{display:block;font-size:11px;font-weight:500;opacity:.75}
+.pipsz button[aria-checked=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -4px var(--sh)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;animation:rise .5s cubic-bezier(.2,.9,.25,1) both}
 .card:nth-child(2){animation-delay:.04s}.card:nth-child(3){animation-delay:.08s}.card:nth-child(4){animation-delay:.12s}.card:nth-child(5){animation-delay:.16s}
 .card h2{margin:0 0 2px;font-size:17px}
@@ -536,10 +551,22 @@ label.up:focus-within{outline:2px solid var(--g1);outline-offset:2px}
     <div class="themes" id="themes"></div>
   </div>
   <div class="card" data-tab="look">
+    <h2>글꼴</h2>
+    <p>인터넷이 없어도 윈도우에 들어 있는 글꼴로 바꿀 수 있어요. 원하는 글꼴 파일을 올려서 쓸 수도 있어요.</p>
+    <div class="fontrows" id="fontRows"></div>
+    <div class="row fontup"><label class="up">글꼴 파일 올리기<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/*" multiple></label><small class="hint" style="margin:0">ttf, otf, woff, woff2</small></div>
+    <ul class="tracks" id="fontList"></ul>
+  </div>
+  <div class="card" data-tab="look">
     <h2>시계 모양</h2>
     <p>교실에서 보기 좋은 모양을 골라 보세요.</p>
     <div class="themes faces" id="faces"></div>
     <label class="opt"><input type="checkbox" id="hideNum"> 숫자 숨기기 (그림만 보여 주기)</label>
+  </div>
+  <div class="card" data-tab="look">
+    <h2>고정 창 크기</h2>
+    <p>'화면 위에 고정'을 눌렀을 때 뜨는 작은 창의 처음 크기예요. 뜬 다음에는 창 모서리를 끌어서 자유롭게 바꿀 수 있어요.</p>
+    <div class="seg pipsz" role="radiogroup" aria-label="고정 창 크기"></div>
   </div>
   <div class="card" data-tab="look">
     <h2>배경</h2>
@@ -860,7 +887,7 @@ function play(k){
   if(p==='file'&&urls[k]){try{const a=new Audio(urls[k]);a.volume=S.vol;a.play().catch(()=>{})}catch(e){}return}
   (PRESETS[p]||PRESETS[DEF_PICK[k]])[1]();
 }
-function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('kidTimer',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('snd'))d.createObjectStore('snd');if(!d.objectStoreNames.contains('bgm'))d.createObjectStore('bgm',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
+function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('kidTimer',3);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('fonts'))d.createObjectStore('fonts',{keyPath:'id'});if(!d.objectStoreNames.contains('snd'))d.createObjectStore('snd');if(!d.objectStoreNames.contains('bgm'))d.createObjectStore('bgm',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
 function tx(mode,fn){return new Promise((ok,no)=>{if(!db)return ok();const t=db.transaction('snd',mode),st=t.objectStore('snd'),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
 const sndsEl=$('snds');
 function renderSnds(){
@@ -1042,10 +1069,11 @@ $('tickBoost').addEventListener('change',e=>{S.tickBoost=e.target.checked;ls.set
 
 /* ---------- 작은 창으로 띄우기 (Document Picture-in-Picture) ---------- */
 async function pin(){
-  if(pipW){pipW.focus();return}
-  if(!('documentPictureInPicture' in window)){E.note.textContent='이 브라우저에서는 작은 창 띄우기가 안 돼요. 크롬이나 엣지 최신 버전에서 열어 주세요.';return}
+  if(pipW){pipW.close();return} /* 고정된 상태에서 누르면 고정 해제 */
+  /* 바탕화면 앱 안(iframe)에서도 작은 창을 띄울 수 있게: 바깥 창의 기능을 빌려 써요 */const __dpip=(()=>{try{if(window.top!==window&&window.top.documentPictureInPicture)return window.top.documentPictureInPicture}catch(e){}return window.documentPictureInPicture})();if(!__dpip){E.note.textContent='이 브라우저에서는 작은 창 띄우기가 안 돼요. 크롬이나 엣지 최신 버전에서 열어 주세요.';return}
   try{
-    pipW=await documentPictureInPicture.requestWindow({width:360,height:320});
+    const [pw,ph]=PIPSZ.find(z=>z[0]===S.pipSize)[3];
+    pipW=await __dpip.requestWindow({width:pw,height:ph,preferInitialWindowPlacement:true});
     const d=pipW.document;
     for(const s of document.styleSheets){
       try{const st=d.createElement('style');st.textContent=[...s.cssRules].map(r=>r.cssText).join('\n');d.head.append(st)}
@@ -1053,12 +1081,22 @@ async function pin(){
     }
     d.title='타이머';d.documentElement.dataset.kid=S.theme;d.documentElement.className=document.documentElement.className;d.body.className='pipbody';
     d.body.append(E.stage);E.stage.classList.add('pip');
+    regFontsTo(d);applyFonts();
     d.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT/.test(e.target.tagName)){e.preventDefault();toggleRun()}});
-    E.note.textContent='작은 창에 떠 있어요. 다른 앱을 써도 위에 고정돼요.';
-    pipW.addEventListener('pagehide',()=>{E.stage.classList.remove('pip');E.slot.append(E.stage);pipW=null;E.note.textContent=''});
+    E.note.textContent='작은 창에 고정했어요. 다른 앱을 눌러도 이 창은 위에 남아 있어요. 창 모서리를 끌면 크기가 바뀌어요.';pinState(true);
+    pipW.addEventListener('pagehide',()=>{E.stage.classList.remove('pip');E.slot.append(E.stage);pipW=null;E.note.textContent='';pinState(false)});
   }catch(e){pipW=null;E.note.textContent='이 미리보기 화면에서는 작은 창을 열 수 없어요. 완성 파일을 전자칠판의 크롬이나 엣지에서 열면 작동해요.'}
 }
 $('pinBtn').onclick=pin;
+function pinState(on){$('pinBtn').setAttribute('aria-pressed',on);$('pinTxt').textContent=on?'고정 해제':'화면 위에 고정'}
+/* 고정 창 크기 */
+const PIPSZ=[['s','작게','280×240',[280,240]],['m','보통','380×340',[380,340]],['l','크게','520×460',[520,460]],['xl','아주 크게','720×620',[720,620]]];
+S.pipSize=ls.get('pipSize','m');if(!PIPSZ.some(z=>z[0]===S.pipSize))S.pipSize='m';
+const pipszEl=document.querySelector('.pipsz');
+function renderPipSz(){pipszEl.innerHTML=PIPSZ.map(([k,n,d])=>`<button type="button" role="radio" data-k="${k}" aria-checked="${k===S.pipSize}">${n}<small>${d}</small></button>`).join('')}
+pipszEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pipSize=b.dataset.k;ls.set('pipSize',S.pipSize);renderPipSz();
+  if(pipW){const [w,h]=PIPSZ.find(z=>z[0]===S.pipSize)[3];try{pipW.resizeTo(w,h)}catch(err){}}});
+renderPipSz();
 /* ---------- 설정 메뉴 열고 닫기 ---------- */
 const drawer=$('drawer'),setBtn=$('setBtn');
 function openSet(){drawer.hidden=false;setBtn.setAttribute('aria-expanded','true');$('setClose').focus()}
@@ -1074,6 +1112,43 @@ showTab(setTab);
 setBtn.onclick=openSet;$('setClose').onclick=closeSet;$('scrim').onclick=closeSet;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!drawer.hidden)closeSet()});
 E.unpin.onclick=()=>pipW&&pipW.close();
+
+/* ---------- 글꼴 (인터넷 없이도 바뀌어요) ---------- */
+function regFontsTo(d){for(const u of upFonts)regFont(u,[d])}
+const FALLBACK='"Malgun Gothic","맑은 고딕",system-ui,sans-serif';
+const BUILTIN=[['pretendard','프리텐다드 (인터넷 연결 시)','"Pretendard Variable",Pretendard'],['malgun','맑은 고딕','"Malgun Gothic","맑은 고딕"'],['gulim','굴림','Gulim,"굴림"'],['dotum','돋움','Dotum,"돋움"'],['batang','바탕','Batang,"바탕"'],['gungsuh','궁서','Gungsuh,"궁서"'],['segoe','Segoe UI (숫자용)','"Segoe UI"'],['arialblack','Arial Black (굵은 숫자)','"Arial Black"'],['impact','Impact (좁고 굵은 숫자)','Impact'],['consolas','Consolas (네모난 숫자)','Consolas'],['georgia','Georgia (멋스러운 숫자)','Georgia']];
+const FTARGETS=[['ui','화면 전체','우리 반 타이머 설정'],['num','시계 숫자','05:00'],['msg','끝날 때 문장','자리에 앉으세요.']];
+S.fonts=Object.assign({ui:'pretendard',num:'same',msg:'same'},ls.get('fonts',{}));
+const upFonts=[]; /* {id,name,buf} */
+const faceNames={};
+const fam=key=>{if(key==='same')return null;const b=BUILTIN.find(x=>x[0]===key);if(b)return b[2]+','+FALLBACK;const u=upFonts.find(x=>x.id===key);return u?`"kf-${u.id}",${FALLBACK}`:null};
+function regFont(u,docs){for(const d of docs){try{const W=d.defaultView;const f=new W.FontFace('kf-'+u.id,u.buf.slice(0));d.fonts.add(f);f.load().catch(()=>{})}catch(e){}}}
+function applyFonts(){
+  for(const d of [document,pipW&&pipW.document])if(d)for(const [t] of FTARGETS){const v=fam(S.fonts[t]);if(v)d.documentElement.style.setProperty('--f-'+t,v);else d.documentElement.style.removeProperty('--f-'+t)}
+  const opts=(t,sel)=>(t!=='ui'?`<option value="same"${sel==='same'?' selected':''}>화면 글꼴과 같게</option>`:'')+`<optgroup label="컴퓨터에 들어 있는 글꼴">${BUILTIN.map(([k,n])=>`<option value="${k}"${sel===k?' selected':''}>${n}</option>`).join('')}</optgroup>`+(upFonts.length?`<optgroup label="내가 올린 글꼴">${upFonts.map(u=>`<option value="${u.id}"${sel===u.id?' selected':''}>${esc(u.name)}</option>`).join('')}</optgroup>`:'');
+  $('fontRows').innerHTML=FTARGETS.map(([t,n,sample])=>`<div class="frow"><b>${n}</b><select data-f="${t}" aria-label="${n} 글꼴">${opts(t,S.fonts[t])}</select><div class="fprev" style="font-family:${(fam(S.fonts[t])||fam(S.fonts.ui)||'inherit').replace(/"/g,"'")}">${sample}</div></div>`).join('');
+  $('fontList').innerHTML=upFonts.map(u=>`<li><span>${esc(u.name)}</span><button data-fdel="${u.id}">지우기</button></li>`).join('');
+}
+$('fontRows').addEventListener('change',e=>{const t=e.target.dataset.f;if(!t)return;S.fonts[t]=e.target.value;ls.set('fonts',S.fonts);applyFonts()});
+function fdb(mode,fn){return idb().then(d=>new Promise((ok,no)=>{const t=d.transaction('fonts',mode),r=fn(t.objectStore('fonts'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}))}
+$('fontFile').addEventListener('change',async e=>{
+  const fs=[...e.target.files];e.target.value='';
+  for(const f of fs){
+    if(!/\.(ttf|otf|woff2?)$/i.test(f.name)){E.note.textContent='ttf, otf, woff, woff2 글꼴 파일만 올릴 수 있어요.';continue}
+    const u={id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:f.name.replace(/\.[^.]+$/,''),buf:await f.arrayBuffer()};
+    try{const test=new FontFace('kf-'+u.id,u.buf.slice(0));await test.load();document.fonts.add(test)}catch(err){E.note.textContent=`'${f.name}'은 글꼴로 읽을 수 없어요.`;continue}
+    upFonts.push(u);regFont(u,pipW?[pipW.document]:[]);
+    try{await fdb('readwrite',st=>st.put(u))}catch(err){E.note.textContent='이 화면에서는 글꼴을 저장할 수 없어서, 새로고침하면 다시 올려야 해요.'}
+    E.note.textContent=`'${u.name}' 글꼴을 추가했어요. 위 목록에서 고르면 바로 바뀌어요.`;
+  }
+  applyFonts();
+});
+$('fontList').addEventListener('click',async e=>{const id=e.target.dataset.fdel;if(!id)return;
+  const i=upFonts.findIndex(u=>u.id===id);if(i<0)return;upFonts.splice(i,1);
+  for(const t in S.fonts)if(S.fonts[t]===id)S.fonts[t]=t==='ui'?'pretendard':'same';ls.set('fonts',S.fonts);applyFonts();
+  try{await fdb('readwrite',st=>st.delete(id))}catch(err){}});
+(async()=>{try{const all=await fdb('readonly',st=>st.getAll());for(const u of all||[]){upFonts.push(u);regFont(u,[document])}}catch(e){}applyFonts()})();
+applyFonts();
 
 applyFace();applyBg();applyTheme();applyUi();applyChar();renderMsgs();setTotal(S.total);
 }
