@@ -1422,7 +1422,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 $('wakeSw').addEventListener('click',()=>{C.wake=!wOn();saveC();wDraw();wGet()});
 wDraw();wGet();setInterval(()=>{if(wOn()&&!wl)wGet()},60000);}
 {let tf=null,tWasDone=false;
-const tOpen=()=>{$('tov').classList.remove('hid');if(!tf){tf=document.createElement('iframe');tf.title='우리 반 타이머';tf.allow='autoplay; fullscreen';tf.src='timer.html';tf.addEventListener('load',()=>{try{const d=tf.contentDocument;if(!d||!d.getElementById('stage')){$('tovMsg').innerHTML='타이머 파일(timer.html)을 찾지 못했어요.<br>바탕화면 파일과 같은 곳에 timer.html을 올려 주세요.';$('tovMsg').classList.remove('hid')}}catch(e){}});$('tov').querySelector('.tbox').appendChild(tf)}setTimeout(()=>{try{tf.focus()}catch(e){}},50)};
+const tOpen=()=>{$('tov').classList.remove('hid');if(!tf){tf=document.createElement('iframe');tf.title='우리 반 타이머';tf.allow='autoplay; fullscreen';tf.src='timer.html?v='+Date.now();tf.addEventListener('load',()=>{try{const d=tf.contentDocument;if(!d||!d.getElementById('stage')){$('tovMsg').innerHTML='타이머 파일(timer.html)을 찾지 못했어요.<br>바탕화면 파일과 같은 곳에 timer.html을 올려 주세요.';$('tovMsg').classList.remove('hid')}}catch(e){}});$('tov').querySelector('.tbox').appendChild(tf)}setTimeout(()=>{try{tf.focus()}catch(e){}},50)};
 const tClose=()=>$('tov').classList.add('hid');
 $('clkCard').addEventListener('click',e=>{if(e.target.closest('button')||document.body.classList.contains('layedit'))return;if(!e.target.closest('.cmain'))return;tOpen()});
 $('tovClose').addEventListener('click',tClose);
