@@ -220,6 +220,7 @@ body.teacher #tbtn{opacity:1;background:var(--acc);color:#fff}
 .memo{display:flex;flex-direction:column;overflow:hidden}
 .memo.redit{position:fixed!important;inset:6vh 4vw;z-index:95;box-shadow:0 0 0 100vmax rgba(0,0,0,.45),inset 0 0 0 3px var(--acc);padding:clamp(16px,1.6vw,28px)!important}
 .memo.redit.hid{display:none!important}
+.kid{position:relative}.kid .tminus{position:absolute;left:4px;top:4px;width:1.6em;height:1.6em;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:clamp(12px,1vw,20px);line-height:1;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer}.kid .tminus:hover{background:#E8553E;color:#fff;border-color:#E8553E}
 #clkCard .cmain{cursor:pointer}
 #tmBadge{display:inline-flex;align-items:center;gap:.35em;margin-top:.15em;padding:.05em .7em;border-radius:999px;background:color-mix(in srgb,#fff 22%,transparent);font-weight:800;font-size:clamp(12px,1vw,22px);line-height:1.4;font-variant-numeric:tabular-nums}
 #tmBadge.hid{display:none}#tmBadge.run::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#FF6B6B;animation:tmBl 1s steps(1) infinite}@keyframes tmBl{50%{opacity:.2}}
@@ -1095,7 +1096,7 @@ const drawCk=()=>{{const V=visModes();if(V.length&&!V.includes(cm))cm=V[0]}const
 $('modes').innerHTML=visModes().map(m=>'<button class="mode'+(m===cm?' on':'')+'" data-k="'+m.k+'" style="--mt:'+modeCol(m)+'" aria-pressed="'+(m===cm)+'">'+m.n+'</button>').join('');
 if(cm.k==='role'){const a=ckArr('role'),L=C.roles||[];$('kids').innerHTML=L.length?L.map(o=>{const on=a.includes(o.id);return '<button class="kid rolek'+(on?' on':'')+'" data-r="'+o.id+'" aria-pressed="'+on+'"><b>'+esc(o.r||'역할')+'</b><span>'+esc(roleName(o))+'</span></button>'}).join(''):'<p class="hint" style="grid-column:1/-1;margin:0">설정 → 학생에서 1인1역을 적어 주세요.</p>';const done=L.filter(o=>a.includes(o.id)).length,pre=viewOff!==0?(vd().getMonth()+1)+'월 '+vd().getDate()+'일 · ':'';$('cnt').textContent=pre+'1인1역 한 친구 '+done+' / '+L.length;$('pg').style.width=(L.length?done/L.length*100:0)+'%';$('reset').classList.remove('warn');$('reset').textContent='초기화';return}
 $('kids').innerHTML=KIDS.map((n,i)=>{const no=i+1,x=ex.includes(no),c=tc?(tc[no]|0):0,on=!x&&(tc?c>0:a.includes(no));
-return '<button class="kid'+(on?' on':'')+(x?' ex':'')+(tc&&c>=2?' two':'')+'" data-n="'+no+'" aria-pressed="'+on+'"'+(x?' aria-disabled="true"':'')+'><b>'+no+'</b><span>'+(x?'우유 안 먹음':esc(n))+'</span>'+(c?'<em>'+c+'</em>':'')+'</button>'}).join('');
+return '<button class="kid'+(on?' on':'')+(x?' ex':'')+(tc&&c>=2?' two':'')+'" data-n="'+no+'" aria-pressed="'+on+'"'+(x?' aria-disabled="true"':'')+'><b>'+no+'</b><span>'+(x?'우유 안 먹음':esc(n))+'</span>'+(c?'<em>'+c+'</em><i class="tminus" role="button" aria-label="'+no+'번 발표 1번 빼기" title="1번 빼기">−</i>':'')+'</button>'}).join('');
 const tot=KIDS.length-ex.filter(n=>n<=KIDS.length).length,done=tc?Object.keys(tc).filter(k=>tc[k]>0).length:a.filter(n=>!ex.includes(n)).length;
 const pre=viewOff!==0?(vd().getMonth()+1)+'월 '+vd().getDate()+'일 · ':'';
 $('cnt').textContent=pre+(tc?'발표한 친구 '+done+' / '+tot+' · 2번 이상 '+Object.keys(tc).filter(k=>tc[k]>=2).length+'명':cm.l+' '+done+' / '+tot);
@@ -1106,6 +1107,7 @@ let lpT=0,lpFired=false;
 $('kids').addEventListener('pointerdown',e=>{const b=e.target.closest('.kid');if(!b||cm.k!=='talk')return;lpFired=false;clearTimeout(lpT);lpT=setTimeout(()=>{if(viewOff!==0&&!isT())return;const tc=talkC(),n=+b.dataset.n;if(tc[n]>0){tc[n]--;if(!tc[n])delete tc[n];save();lpFired=true;drawCk()}},650)});
 ['pointerup','pointerleave','pointercancel'].forEach(t=>$('kids').addEventListener(t,()=>clearTimeout(lpT)));
 $('kids').addEventListener('click',e=>{const b=e.target.closest('.kid');if(!b)return;if(lpFired){lpFired=false;return}if(b.classList.contains('ex'))return;
+if(e.target.closest('.tminus')&&cm.k==='talk'){if(viewOff<0)return;if(viewOff>0&&!isT()){$('cnt').textContent='지난 날 기록은 선생님만 고칠 수 있어요';return}const tc=talkC(),n=+b.dataset.n;if(tc[n]>0){tc[n]--;if(!tc[n])delete tc[n];save();drawCk()}return}
 if(viewOff<0){$('cnt').textContent='아직 오지 않은 날이에요';return}
 if(viewOff>0&&!isT()){$('cnt').textContent='지난 날 기록은 선생님만 고칠 수 있어요';return}
 if(cm.k==='role'){const id=b.dataset.r;if(!id)return;const a=ckArr('role'),i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();drawCk();return}
