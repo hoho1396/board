@@ -41,7 +41,7 @@ input,select{font:inherit;font-size:16px}
 header,.note,#stage .row,#stage .tools,#stage .status,.phead,.panel .sets{zoom:var(--z-ui,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>/* 파스텔 스타일에서도 설정 탭이 제목 아래 한 줄로 */.ui-pastel .seg.tabs,.ui-story .seg.tabs{display:flex!important;flex:1 1 100%}.seg.tabs button{white-space:nowrap}</style></head>
 <body>
 
 <style>
@@ -212,16 +212,16 @@ main{max-width:1240px;margin:0 auto;padding:6px 24px 28px}
 .ui-pastel .run .status i{background:var(--g1)}
 /* 아래 버튼을 색깔 타일로 */
 .ui-pastel .tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,620px)}
-.ui-pastel .seg{display:contents}
+.ui-pastel .tools .quick{display:contents}
 .ui-pastel .quick button{min-height:58px;border-radius:20px;font-size:16px;font-weight:700;color:var(--tt,var(--ink));display:flex;flex-direction:column;justify-content:center;line-height:1.15}
 .ui-pastel .quick button::after{content:attr(data-sub);font-size:10.5px;font-weight:600;color:var(--tt,var(--soft));opacity:.75;margin-top:2px}
 .ui-pastel .quick .zero{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--edge)}
 .ui-pastel .quick button:nth-child(1){background:var(--t1)}.ui-pastel .quick button:nth-child(2){background:var(--t2)}.ui-pastel .quick button:nth-child(3){background:var(--t3)}.ui-pastel .quick button:nth-child(4){background:var(--t4)}
 .ui-pastel .quick button:hover{filter:brightness(.97)}
-.ui-pastel .setter{display:flex;grid-column:1/-1;justify-content:space-between;align-items:center;gap:6px;padding:8px;border-radius:22px;background:var(--t5)}
-.ui-pastel .setter .step{min-height:42px;min-width:64px;border-radius:16px;background:var(--card);color:var(--ink);font-size:14px;box-shadow:0 2px 6px -3px var(--sh)}
-.ui-pastel .setter input{font-size:20px;width:48px;height:42px}
-.ui-pastel .setter label{font-size:14px}
+.ui-pastel .tools .setter{display:flex;grid-column:1/-1;justify-content:space-between;align-items:center;gap:6px;padding:8px;border-radius:22px;background:var(--t5)}
+.ui-pastel .tools .setter .step{min-height:42px;min-width:64px;border-radius:16px;background:var(--card);color:var(--ink);font-size:14px;box-shadow:0 2px 6px -3px var(--sh)}
+.ui-pastel .tools .setter input{font-size:20px;width:48px;height:42px}
+.ui-pastel .tools .setter label{font-size:14px}
 .ui-pastel .go{background:var(--pbtn);color:var(--pink);box-shadow:0 10px 22px -12px color-mix(in srgb,var(--pbtn) 80%,#000);min-height:56px;min-width:170px;font-size:18px}
 .ui-pastel .go:hover{background:var(--pbtn);filter:brightness(.98)}
 .ui-pastel #pauseBtn{min-height:56px;padding:0 22px}
@@ -247,7 +247,7 @@ main{max-width:1240px;margin:0 auto;padding:6px 24px 28px}
 .ui-pastel .ringwrap{width:min(100%,640px,max(280px,calc(100vh - 400px)))}
 .ui-pastel #stage.face-ring .time{font-size:19.5cqw}
 .ui-pastel #stage.face-ring .status{margin-top:1cqw}
-.ui-pastel .setter label{flex:1;justify-content:center}
+.ui-pastel .tools .setter label{flex:1;justify-content:center}
 .ui-pastel:not([data-kid=midnight]):not([data-kid=ocean]):not([data-kid=graphite]) .knob{fill:#fff}
 .ui-pastel :is(.face-pie,.face-sand,.face-water,.face-sun) :is(.f-pie,.scene){width:min(100%,300px,max(180px,calc(100vh - 560px)))!important}
 .ui-pastel #stage:not(.face-ring):not(.face-square):not(.face-dots) .time{font-size:clamp(64px,12vw,140px)}
