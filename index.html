@@ -132,7 +132,7 @@ body.teacher #tbtn{opacity:1;background:var(--acc);color:#fff}
 <div><div class="t" id="wxT">…</div><div id="wxS">날씨 불러오는 중…</div><div class="pmw hid" id="pmW">⚠ 미세먼지 나쁨 · 바깥 활동을 줄이고 마스크를 써요</div></div>
 </div>
 </div>
-<div class="c clock" data-sec="clock" id="clkCard" data-box="clock"><div class="cmain"><div class="t" id="clk">&nbsp;</div><div id="now">&nbsp;</div></div><div class="tmr" data-sec="brk" id="brk"><div class="l"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><span id="tlab">쉬는 시간 타이머</span></div><div class="t" id="tnum">--:--</div><div id="tsub">&nbsp;</div><div class="bctl tonly"><button data-m="5">5분</button><button data-m="10">10분</button><button id="btest">알림 미리보기</button><button id="bplus">1분 더</button><button id="bend">끝내기</button></div></div></div>
+<div class="c clock" data-sec="clock" id="clkCard" data-box="clock"><div class="cmain" title="눌러서 타이머 열기"><div class="t" id="clk">&nbsp;</div><div id="now">&nbsp;</div><div id="tmBadge" class="hid" aria-live="off"></div></div><div class="tmr" data-sec="brk" id="brk"><div class="l"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg><span id="tlab">쉬는 시간 타이머</span></div><div class="t" id="tnum">--:--</div><div id="tsub">&nbsp;</div><div class="bctl tonly"><button data-m="5">5분</button><button data-m="10">10분</button><button id="btest">알림 미리보기</button><button id="bplus">1분 더</button><button id="bend">끝내기</button></div></div></div>
 </section>
 
 <style>
@@ -220,6 +220,23 @@ body.teacher #tbtn{opacity:1;background:var(--acc);color:#fff}
 .memo{display:flex;flex-direction:column;overflow:hidden}
 .memo.redit{position:fixed!important;inset:6vh 4vw;z-index:95;box-shadow:0 0 0 100vmax rgba(0,0,0,.45),inset 0 0 0 3px var(--acc);padding:clamp(16px,1.6vw,28px)!important}
 .memo.redit.hid{display:none!important}
+#clkCard .cmain{cursor:pointer}
+#tmBadge{display:inline-flex;align-items:center;gap:.35em;margin-top:.15em;padding:.05em .7em;border-radius:999px;background:color-mix(in srgb,#fff 22%,transparent);font-weight:800;font-size:clamp(12px,1vw,22px);line-height:1.4;font-variant-numeric:tabular-nums}
+#tmBadge.hid{display:none}#tmBadge.run::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#FF6B6B;animation:tmBl 1s steps(1) infinite}@keyframes tmBl{50%{opacity:.2}}
+#tov{position:fixed;inset:0;z-index:85;background:color-mix(in srgb,var(--ink) 55%,transparent);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
+#tov.hid{display:none}
+#tov .tbox{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#tov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#tovClose{position:absolute;top:14px;right:16px;z-index:2}
+#tovMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2em;font-size:clamp(18px,1.6vw,30px);color:var(--ink);line-height:1.6;word-break:keep-all}
+#tovMsg.hid{display:none}
+#fxCv{position:fixed;inset:0;width:100vw;height:100vh;z-index:120;pointer-events:none;display:none}
+#fxMsg{position:fixed;inset:0;z-index:121;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#fxMsg.hid{display:none}
+#fxMsg .fxIn{background:var(--card);border-radius:32px;padding:clamp(20px,2.4vw,44px) clamp(30px,4vw,80px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:fxPop .7s cubic-bezier(.2,1.6,.4,1)}
+#fxMsg .fxT{font-size:clamp(40px,6vw,120px);font-weight:900;color:#E8553E;line-height:1.1}
+#fxMsg .fxS{font-size:clamp(22px,2.6vw,54px);font-weight:800;color:var(--ink);margin-top:.3em;word-break:keep-all}
+@keyframes fxPop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 #pinov{z-index:99}
 #noteBtn{display:none!important}
 #schQ,#wxCityIn,#neisKey{min-height:44px;padding:8px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);box-sizing:border-box}
@@ -444,6 +461,39 @@ body.dark .p{background:var(--soft)}
 #dots span.on{border:0;background:var(--acc);box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--acc) 70%,#000)}
 #dots svg,#dots img{display:block;width:100%;height:100%;object-fit:contain}
 #dots span.pop{animation:pop .5s ease-out}
+.stk #thermo{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;gap:clamp(10px,1.6vw,36px);padding:.3em 0}
+.stk #thermo.hid,.stk #dots.hid{display:none}
+.tmWrap{position:relative;display:flex;align-items:stretch;padding-left:3.2em;font-size:clamp(11px,min(1vw,1.8vh),22px)}
+.tmScale{position:absolute;left:0;top:.6em;bottom:calc(var(--bulb,3.6em) - .2em);width:3em}
+.tmScale i{position:absolute;right:0;transform:translateY(50%);font-style:normal;display:flex;align-items:center;gap:.25em;color:var(--mid);font-weight:700}
+.tmScale i::after{content:"";width:.6em;height:2px;background:var(--line)}
+.tmGlass{display:flex;flex-direction:column;align-items:center;--bulb:3.6em}
+.tmTube{position:relative;flex:1;min-height:0;width:1.7em;margin-top:.6em;border-radius:1em 1em 0 0;background:var(--soft);border:3px solid var(--line);border-bottom:0;overflow:hidden;cursor:default}
+.tmFill{position:absolute;left:0;right:0;bottom:0;height:var(--p,0%);background:linear-gradient(to top,#E8553E,#F2B233);transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.tmBulb{width:var(--bulb);height:var(--bulb);margin-top:-.4em;border-radius:50%;background:#E8553E;border:3px solid var(--line);box-shadow:inset 0 -.3em 0 rgba(0,0,0,.15)}
+.tmSide{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.4em;min-width:0}
+.tmNum{font-size:clamp(34px,min(4.4vw,8vh),110px);font-weight:900;line-height:1;color:#E8553E;font-variant-numeric:tabular-nums}
+.tmMsg{font-size:clamp(14px,min(1.2vw,2.2vh),28px);color:var(--mid);font-weight:700;word-break:keep-all}
+.tmBtns{display:none;gap:.5em}.stk.open .tmBtns{display:flex}
+.tmBtns .bt{min-width:3.6em;min-height:2.4em;font-size:clamp(16px,1.4vw,30px);font-weight:800}
+.stk.open .tmTube{cursor:pointer}
+.tmNum.pop{animation:pop .5s ease-out}
+#stkModeSw button{white-space:nowrap;flex:none}
+.stk:not(.open) .tmSide{flex-wrap:wrap;row-gap:0}.stk:not(.open) .tmMsg{white-space:nowrap}
+/* 작은 칸: 가로 온도계 */
+.stk:not(.open) #thermo{flex-direction:column;justify-content:center;align-items:stretch;gap:.5em;padding:.2em .2em}
+.stk:not(.open) .tmWrap{padding-left:0;font-size:clamp(10px,min(.9vw,1.7vh),20px)}
+.stk:not(.open) .tmScale{display:none}
+.stk:not(.open) .tmGlass{flex-direction:row;align-items:center;flex:1;--bulb:2.8em}
+.stk:not(.open) .tmTube{order:2;flex:1;width:auto;height:1.5em;margin:0 0 0 -.5em;border:3px solid var(--line);border-left:0;border-radius:0 1em 1em 0}
+.stk:not(.open) .tmBulb{order:1;margin:0;position:relative;z-index:1}
+.stk:not(.open) .tmFill{top:0;bottom:0;right:auto;height:auto;width:var(--p,0%);background:linear-gradient(to right,#E8553E,#F2B233);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.stk:not(.open) .tmSide{flex-direction:row;align-items:baseline;justify-content:center;gap:.5em;width:100%}
+.stk:not(.open) .tmNum{font-size:clamp(28px,min(2.6vw,5vh),64px)}
+.stk:not(.open) .tmMsg{font-size:clamp(12px,min(1vw,1.9vh),22px)}
+.sbox>.stk .tmWrap{font-size:clamp(14px,min(1.5vw,2.6vh),30px)}
+.sbox>.stk .tmTube{width:2.2em}
+
 @keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
 .stkt{display:inline-flex;align-items:center;gap:.4em}
 .lockb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--soft);color:var(--mid);display:grid;place-items:center;cursor:pointer;padding:0}
@@ -473,11 +523,11 @@ body.dark .p{background:var(--soft)}
 </div>
 <div class="c alertc" data-sec="memo" data-box="memo" id="alertCard"><div class="mmhead"><h2><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg>알림</h2><button class="bt mmEdit" id="alertEdit">글쓰기</button></div><div class="memobody" id="alertBody" aria-label="알림 내용"></div></div>
 <div class="rcol" id="rcol" data-box="stk">
-<div class="c hlp" data-sec="stk" id="hlpCard"><div class="rhead"><div class="psw rsw" role="tablist" aria-label="오른쪽 칸 고르기"><button data-r="hlp" role="tab">오늘의 도우미</button><button data-r="stk" role="tab">칭찬기부</button></div></div>
+<div class="c hlp" data-sec="stk" id="hlpCard"><div class="rhead"><div class="psw rsw" role="tablist" aria-label="오른쪽 칸 고르기"><button data-r="hlp" role="tab">오늘의 도우미</button><button data-r="stk" role="tab" class="stkNm">칭찬기부</button></div></div>
 <div class="hbody" id="hlpBody"><div class="hday" id="hlpT"></div><div class="hnum" id="hlpNum"></div><div class="hname" id="hlpName"></div><div class="hcp hid" id="hlpCp">도우미 쿠폰</div></div>
 <label class="hsel"><span>쿠폰 쓴 친구</span><select id="hlpSel" aria-label="도우미 쿠폰 쓴 친구 고르기"></select></label>
 <div class="hnext hid" id="hlpNext"></div></div>
-<div class="c stk hid" data-sec="stk" id="stkCard"><div class="rhead rhead2"><div class="psw rsw" role="tablist" aria-label="오른쪽 칸 고르기"><button data-r="hlp" role="tab">오늘의 도우미</button><button data-r="stk" role="tab">칭찬기부</button></div></div><h2><span class="stkt"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>칭찬기부 <button id="stkLock" class="lockb" aria-label="스티커판 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shk" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></span><small id="sc"></small></h2><div class="wish">100개 모이면 <b id="wishT"></b></div><div id="dots" aria-hidden="true" aria-label="칭찬 스티커 칸"></div><div id="yay" class="hid t">100개 달성! 소원을 이뤄요</div>
+<div class="c stk hid" data-sec="stk" id="stkCard"><div class="rhead rhead2"><div class="psw rsw" role="tablist" aria-label="오른쪽 칸 고르기"><button data-r="hlp" role="tab">오늘의 도우미</button><button data-r="stk" role="tab" class="stkNm">칭찬기부</button></div></div><h2><span class="stkt"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span class="stkNm">칭찬기부</span> <button id="stkLock" class="lockb" aria-label="스티커판 열기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path class="shk" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></span><small id="sc"></small></h2><div class="wish"><span id="wishPre">100개 모이면</span> <b id="wishT"></b></div><div id="dots" aria-hidden="true" aria-label="칭찬 스티커 칸"></div><div id="thermo" class="hid"><div class="tmWrap"><div class="tmScale"><i style="bottom:0%"><b>0°</b></i><i style="bottom:20%"><b>20°</b></i><i style="bottom:40%"><b>40°</b></i><i style="bottom:60%"><b>60°</b></i><i style="bottom:80%"><b>80°</b></i><i style="bottom:100%"><b>100°</b></i></div><div class="tmGlass"><div class="tmTube" id="tmTube"><div class="tmFill" id="tmFill"></div></div><div class="tmBulb"></div></div></div><div class="tmSide"><div class="tmNum" id="tmNum">0°</div><div class="tmMsg" id="tmMsg"></div><div class="tmBtns"><button class="bt" id="tmMinus" aria-label="온도 1도 내리기">−1°</button><button class="bt p" id="tmPlus" aria-label="온도 1도 올리기">＋1°</button></div></div></div><div id="yay" class="hid t">100개 달성! 소원을 이뤄요</div>
 <div class="lockhint" id="stkLockHint">선생님이 자물쇠를 열면 동그라미를 눌러 붙일 수 있어요.</div><div id="stkHelp" class="stkhelp hid">동그라미를 눌러 스티커를 붙여요. 마지막 스티커를 누르면 떼어져요.</div></div>
 </div>
 </section>
@@ -584,6 +634,8 @@ body.layedit .laybar{display:flex}
 </section>
 </div>
 </main>
+<div id="tov" class="hid" role="dialog" aria-modal="true" aria-label="타이머"><div class="tbox"><button class="zx" id="tovClose" aria-label="타이머 닫기">닫기 ✕</button><div id="tovMsg" class="hid"></div></div></div>
+<canvas id="fxCv" aria-hidden="true"></canvas><div id="fxMsg" class="hid" role="status"><div class="fxIn"><div class="fxT"></div><div class="fxS"></div></div></div>
 <div id="aov" class="hid" role="dialog" aria-modal="true" aria-label="알림 크게 보기"><div class="nbox"><div class="nhead"><h3>알림</h3><button class="zx" id="aovClose" style="margin-left:auto" aria-label="닫기">닫기 ✕</button></div><div class="nlist" id="aovB"></div></div></div>
 <div class="c memo redit hid" id="memoCard" role="dialog" aria-modal="true" aria-labelledby="memoT"><div class="mmhead"><h2><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg><span id="memoT">글쓰기</span></h2><span class="hint" id="memoN" style="margin:0"></span></div>
 <div class="mortb" id="memoTb" role="toolbar" aria-label="글자 꾸미기">
@@ -722,7 +774,7 @@ body.layedit .laybar{display:flex}
 <button data-t="brk" role="tab">쉬는 시간</button>
 <button data-t="kids" role="tab">학생</button>
 <button data-t="roles" role="tab">1인1역</button>
-<button data-t="stk" role="tab">칭찬기부</button>
+<button data-t="stk" role="tab" class="stkNm">칭찬기부</button>
 <button data-t="mor" role="tab">아침 활동</button>
 <button data-t="words" role="tab">확언·어휘</button>
 <button data-t="lock" role="tab">비밀번호·옮기기</button>
@@ -769,7 +821,8 @@ body.layedit .laybar{display:flex}
 <textarea id="kidsTa" rows="8" class="ta"></textarea><div class="row" style="margin-top:8px"><button class="bt p" id="kidsSave">저장</button><span class="hint" id="kidsMsg" style="margin:0"></span></div></div>
 <div class="sec"><h4>오늘의 도우미 순서</h4><p class="hint" style="margin:0 0 8px">수업하는 날마다 번호 순서대로 한 명씩 돌아가요. 쿠폰을 쓴 날은 순서가 멈췄다가 다음 수업일에 이어져요.</p><div class="row"><span>오늘(쉬는 날이면 다음 수업일)부터</span><input type="number" id="hlpStartIn" min="1" max="40" value="1" style="width:90px"><span>번부터 시작</span><button class="bt p" id="hlpSet">적용</button><span class="hint" id="hlpMsg" style="margin:0"></span></div></div>
 <div class="sec"><h4>우유 급식을 하지 않는 학생</h4><p class="hint" style="margin:0 0 8px">고른 학생은 '우유 다 먹었어요'에서 빠지고 전체 수에서도 빠져요.</p><div class="milkg" id="milkG"></div></div></section>
-<section class="pane" data-p="stk"><div class="sec"><h4>소원과 스티커 수</h4><p class="hint" style="margin:0 0 10px">그림을 여러 개 올리면 칸마다 돌아가며 붙어요. (최대 10개, 직접 그린 그림이나 쓸 수 있는 그림을 올려 주세요)</p>
+<section class="pane" data-p="stk"><div class="sec"><h4>판 이름과 모양</h4><div class="row"><label for="stkNmIn" style="white-space:nowrap">이름</label><input type="text" id="stkNmIn" maxlength="10" placeholder="칭찬기부"><button class="bt" id="stkNmSave">저장</button></div><div class="row" style="margin-top:10px;gap:10px;align-items:center"><span style="white-space:nowrap">모양</span><div class="subtabs" id="stkModeSw" style="margin:0;flex:0 0 auto;white-space:nowrap"><button data-m="dots">스티커판</button><button data-m="thermo">학급 온도계</button></div></div><p class="hint" style="margin:8px 0 0">학급 온도계는 스티커 1개가 1°예요. 100°가 되면 소원이 이루어져요. 둘 중 무엇을 골라도 모은 수는 그대로예요.</p></div>
+<div class="sec"><h4>소원과 스티커 수</h4><p class="hint" style="margin:0 0 10px">그림을 여러 개 올리면 칸마다 돌아가며 붙어요. (최대 10개, 직접 그린 그림이나 쓸 수 있는 그림을 올려 주세요)</p>
 <div class="row"><label for="wishIn" style="white-space:nowrap">소원</label><input type="text" id="wishIn" maxlength="30"><button class="bt" id="wishSave">저장</button></div>
 <div class="row" style="margin-top:10px"><label for="stkIn" style="white-space:nowrap">지금 스티커 수</label><input type="number" id="stkIn" min="0" max="100" step="1"><button class="bt" id="stkSave">바꾸기</button><button class="bt" id="stkNew">새 판 시작하기</button></div>
 <p class="hint" id="stkHint"></p></div></section>
@@ -978,10 +1031,36 @@ const out=list.filter(x=>k8(x.e)>=from).slice(0,3).map(x=>{const on=from>=k8(x.s
 $('calev').innerHTML=out||(from>SCHED_UPTO?'<li class="none">새 학사일정이 아직 없어요</li>':'<li class="none">다가오는 학사일정이 없어요</li>')};
 
 let popAt=-1;
-const drawStk=()=>{const n=Math.max(0,Math.min(100,C.stickers|0));
-$('sc').textContent=n+' / 100';$('wishT').textContent=C.wish||'소원 들어주기';
+const fanfare=()=>{try{unlockA();if(!actx||C.sound===false)return;const t0=actx.currentTime+.02;[[523,0],[659,.13],[784,.26],[1047,.42],[784,.62],[1047,.76]].forEach(([f,d],i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;const t=t0+d,len=i===5?.7:.22;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+len+.05)})}catch(e){}};
+let fxRun=0;
+const celebrate=()=>{const cv=$('fxCv'),x=cv.getContext('2d');const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,dp=devicePixelRatio;cv.style.display='block';
+const th=C.stkMode==='thermo';$('fxMsg').querySelector('.fxT').textContent=th?'🎉 100° 달성!':'🎉 100개 달성!';$('fxMsg').querySelector('.fxS').textContent=(C.wish||'소원')+'!';$('fxMsg').classList.remove('hid');fanfare();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const COL=['#FF5A5F','#FFB400','#00A699','#5B7CFA','#FF8A00','#E64980','#40C057','#FFD43B'];
+const parts=[],rockets=[];const id=++fxRun;let t0=performance.now();
+const confetti=n=>{for(let i=0;i<n;i++)parts.push({k:'c',x:Math.random()*W,y:-20*dp-Math.random()*H*.5,vx:(Math.random()-.5)*2*dp,vy:(2+Math.random()*3)*dp,r:(5+Math.random()*6)*dp,a:Math.random()*6.28,va:(Math.random()-.5)*.3,c:COL[i%COL.length],w:Math.random()<.5})};
+const burst=(bx,by)=>{const c=COL[Math.random()*COL.length|0],c2=COL[Math.random()*COL.length|0];for(let i=0;i<110;i++){const an=Math.random()*6.28,sp=(3+Math.random()*9)*dp;parts.push({k:'s',x:bx,y:by,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,life:1,c:i%2?c:c2,r:(2.5+Math.random()*3)*dp})}};
+const launch=()=>rockets.push({x:W*(.15+Math.random()*.7),y:H,vy:-(H*.012+Math.random()*H*.006),ty:H*(.15+Math.random()*.3)});
+confetti(reduce?60:160);let nextR=0,launched=0;
+const step=now=>{if(id!==fxRun)return;const el=now-t0;x.clearRect(0,0,W,H);
+if(!reduce&&launched<9&&el>nextR){launch();launched++;nextR=el+280+Math.random()*350}
+for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y+=r.vy;r.vy*=.985;x.fillStyle='#FFF3B0';x.beginPath();x.arc(r.x,r.y,3*dp,0,6.28);x.fill();if(r.y<=r.ty||r.vy>-1){burst(r.x,r.y);rockets.splice(i,1)}}
+if(el<2500&&Math.random()<.35)confetti(3);
+for(let i=parts.length-1;i>=0;i--){const p=parts[i];if(p.k==='c'){p.x+=p.vx+Math.sin(el/400+i)*.6*dp;p.y+=p.vy;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;if(p.w)x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);else{x.beginPath();x.arc(0,0,p.r/2.4,0,6.28);x.fill()}x.restore();if(p.y>H+30*dp)parts.splice(i,1)}
+else{p.x+=p.vx;p.y+=p.vy;p.vy+=.06*dp;p.vx*=.98;p.vy*=.98;p.life-=.012;x.globalAlpha=Math.max(0,p.life);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill();x.globalAlpha=1;if(p.life<=0)parts.splice(i,1)}}
+if(el>3600)$('fxMsg').classList.add('hid');
+if(el<7000&&(parts.length||rockets.length||el<3000))requestAnimationFrame(step);else{x.clearRect(0,0,W,H);cv.style.display='none';$('fxMsg').classList.add('hid')}};
+requestAnimationFrame(step)};
+let lastStkN=null;
+const stkName=()=>(C.stkName||'').trim()||'칭찬기부';
+const stkNameDraw=()=>{const nm=stkName();document.querySelectorAll('.stkNm').forEach(e=>e.textContent=nm);$('sov').setAttribute('aria-label',nm+' 크게 보기')};
+const TMSG=[[0,'따뜻한 말로 데워 볼까요?'],[20,'조금씩 따뜻해지고 있어요'],[40,'우리 반이 훈훈해요'],[60,'반을 넘었어요! 뜨끈뜨끈'],[80,'거의 다 왔어요!'],[100,'소원 달성! 🎉']];
+if(C.stkMode==='thermo1')C.stkMode='thermo';
+const drawStk=()=>{const n=Math.max(0,Math.min(100,C.stickers|0));if(lastStkN!==null&&lastStkN<100&&n>=100)setTimeout(celebrate,250);lastStkN=n;const th=C.stkMode==='thermo';
+$('dots').classList.toggle('hid',th);$('thermo').classList.toggle('hid',!th);$('wishPre').textContent=th?'100°가 되면':'100개 모이면';
+$('thermo').style.setProperty('--p',n+'%');$('stkHelp').textContent=th?'온도계나 [＋1°]를 눌러 온도를 올려요. 잘못 올렸으면 [−1°]를 눌러요.':'동그라미를 눌러 스티커를 붙여요. 마지막 스티커를 누르면 떼어져요.';$('tmNum').textContent=n+'°';$('tmMsg').textContent=TMSG.filter(x=>n>=x[0]).pop()[1];if(th&&popAt>=0){$('tmNum').classList.remove('pop');void $('tmNum').offsetWidth;$('tmNum').classList.add('pop')}
+$('sc').textContent=th?n+'° / 100°':n+' / 100';$('wishT').textContent=C.wish||'소원 들어주기';
 $('dots').innerHTML=Array.from({length:100},(_,i)=>i<n?'<span class="on'+(i===popAt?' pop':'')+'"></span>':'<span></span>').join('');popAt=-1;
-$('yay').classList.toggle('hid',n<100);
+$('yay').classList.toggle('hid',n<100||th);
 $('stkHint').textContent='지금까지 다 채운 판: '+(C.rounds|0)+'번'};
 let stkOpen=false;
 const setStkOpen=o=>{stkOpen=o;$('stkCard').classList.toggle('open',o);$('stkHelp').classList.toggle('hid',!o);$('stkLock').setAttribute('aria-label',o?'스티커판 잠그기':'스티커판 열기');$('dots').setAttribute('aria-hidden',o?'false':'true')};
@@ -993,6 +1072,8 @@ $('sovClose').addEventListener('click',sovClose);$('sov').addEventListener('clic
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sov').classList.contains('hid'))sovClose()});
 $('stkCard').addEventListener('click',e=>{if(!$('sov').classList.contains('hid')||document.body.classList.contains('layedit'))return;if(e.target.closest('button,.rsw'))return;if(stkOpen&&e.target.closest('#dots'))return;sovOpen()});
 $('stkLock').addEventListener('click',()=>{if(stkOpen){setStkOpen(false);return}if(isT()){setStkOpen(true);return}pinThen=()=>setStkOpen(true);pinOpen(C.pin?'enter':'new')});
+const tmAdd=d=>{if(!stkOpen)return;const n=C.stickers|0;if(d>0){if(n>=100)return;C.stickers=n+1;popAt=n;chimeTap()}else{if(n<=0)return;C.stickers=n-1}saveC();drawStk()};
+$('tmPlus').addEventListener('click',e=>{e.stopPropagation();tmAdd(1)});$('tmMinus').addEventListener('click',e=>{e.stopPropagation();tmAdd(-1)});$('tmTube').addEventListener('click',e=>{if(stkOpen){e.stopPropagation();tmAdd(1)}});
 $('dots').addEventListener('click',e=>{if(!stkOpen)return;const sp=e.target.closest('#dots span');if(!sp)return;const i=[...$('dots').children].indexOf(sp),n=C.stickers|0;
 if(i<n){if(i===n-1){C.stickers=n-1;saveC();drawStk()}return}
 if(n>=100)return;C.stickers=n+1;popAt=n;saveC();drawStk();chimeTap()});
@@ -1338,6 +1419,16 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{if(wOn()&&!wl)wGet()},{passive:true}));
 $('wakeSw').addEventListener('click',()=>{C.wake=!wOn();saveC();wDraw();wGet()});
 wDraw();wGet();setInterval(()=>{if(wOn()&&!wl)wGet()},60000);}
+{let tf=null,tWasDone=false;
+const tOpen=()=>{$('tov').classList.remove('hid');if(!tf){tf=document.createElement('iframe');tf.title='우리 반 타이머';tf.allow='autoplay; fullscreen';tf.src='timer.html';tf.addEventListener('load',()=>{try{const d=tf.contentDocument;if(!d||!d.getElementById('stage')){$('tovMsg').innerHTML='타이머 파일(timer.html)을 찾지 못했어요.<br>바탕화면 파일과 같은 곳에 timer.html을 올려 주세요.';$('tovMsg').classList.remove('hid')}}catch(e){}});$('tov').querySelector('.tbox').appendChild(tf)}setTimeout(()=>{try{tf.focus()}catch(e){}},50)};
+const tClose=()=>$('tov').classList.add('hid');
+$('clkCard').addEventListener('click',e=>{if(e.target.closest('button')||document.body.classList.contains('layedit'))return;if(!e.target.closest('.cmain'))return;tOpen()});
+$('tovClose').addEventListener('click',tClose);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tov').classList.contains('hid'))tClose()});
+setInterval(()=>{if(!tf)return;let d;try{d=tf.contentDocument}catch(e){return}if(!d)return;const st=d.getElementById('stage'),tm=d.getElementById('time'),dn=d.getElementById('done');if(!st||!tm)return;
+const run=st.classList.contains('run'),done=!!(dn&&dn.classList.contains('on')),st2=(d.getElementById('status')||{}).textContent||'';const b=$('tmBadge');
+const show=run||st2==='멈춤';b.classList.toggle('hid',!show);b.classList.toggle('run',run);if(show)b.textContent=(run?'':'⏸ ')+tm.textContent.trim();
+if(done&&!tWasDone&&$('tov').classList.contains('hid'))tOpen();tWasDone=done},500);}
 const tick=()=>{const d=new Date();if(!$('mov').classList.contains('hid')&&d.getHours()===8&&d.getMinutes()===58&&d.getSeconds()<2)movClose();if(Date.now()-lastAct>180000){viewOff=0;if(!$('sov').classList.contains('hid'))sovClose();if(rView!=='hlp')setR('hlp');if(calOff||mealOff){calOff=0;mealOff=0;lastDay=''}}const v=vd(),past=viewOff!==0;const rs=status(d);let st=past?{type:'off',ps:periods(v),past:true,weekend:!wkday(v)}:rs;
 if(C.manualEnd&&Date.now()>=C.manualEnd){C.manualEnd=0;saveC()}
 if(rs.type==='brk'&&brkSkip&&Date.now()-brkSkip<rs.left*1000+1000)rs.type='skip';else if(rs.type!=='brk')brkSkip=0;
@@ -1556,6 +1647,9 @@ $('fontsAff').addEventListener('click',e=>{const b=e.target.closest('button');if
 $('fontsHlp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C.fontHlp=b.dataset.k||null;saveC();applyCfg();drawSet()});
 $('fontsVoc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;C.fontVoc=b.dataset.k||null;saveC();applyCfg();drawSet()});
 $('tgs').addEventListener('click',e=>{const b=e.target.closest('.swb');if(!b)return;const k=b.dataset.k,on=C.hide.includes(k);C.hide=C.hide.filter(x=>x!==k);if(!on)C.hide.push(k);botSync();saveC();applyCfg();botApply();if(k==='ckb'||k.startsWith('m_'))document.querySelectorAll('#tgs .swb.sub').forEach(x=>x.classList.toggle('dim',C.hide.includes('ckb')));const n=!C.hide.includes(k);b.setAttribute('aria-pressed',n);b.querySelector('.st').textContent=n?'켜짐':'꺼짐'});
+$('stkNmIn').value=C.stkName||'';$('stkNmSave').addEventListener('click',()=>{C.stkName=$('stkNmIn').value.trim();saveC();stkNameDraw()});
+const stkModeDraw=()=>$('stkModeSw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(C.stkMode||'dots')===b.dataset.m));
+$('stkModeSw').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;C.stkMode=b.dataset.m;saveC();stkModeDraw();drawStk()});stkModeDraw();
 $('wishSave').addEventListener('click',()=>{C.wish=$('wishIn').value.trim()||'소원 들어주기';saveC();drawStk()});
 $('stkSave').addEventListener('click',()=>{C.stickers=Math.max(0,Math.min(100,parseInt($('stkIn').value)||0));$('stkIn').value=C.stickers;saveC();drawStk()});
 let newArm=false;
@@ -1611,7 +1705,7 @@ $('padHideIn').addEventListener('change',e=>{C.padHide=e.target.checked;saveC()}
 $('pinChange').addEventListener('click',()=>{$('setov').classList.add('hid');pinOpen('new')});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('pinov').classList.contains('hid'))$('pinov').classList.add('hid');else if(!$('setov').classList.contains('hid'))$('setov').classList.add('hid')});
 
-applyCfg();drawStk();drawTb();noteBtnDraw();alertDraw();drawWx();setBot('ck');botApply();setR('hlp');applyLay();tick();setInterval(tick,1000);
+applyCfg();stkNameDraw();drawStk();drawTb();noteBtnDraw();alertDraw();drawWx();setBot('ck');botApply();setR('hlp');applyLay();tick();setInterval(tick,1000);
 }
 </script>
 <style>
