@@ -36,8 +36,9 @@ button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 button:active{transform:scale(.95)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--g1);outline-offset:2px}
 input,select{font:inherit;font-size:16px}
-#time,.time.editor{font-family:var(--f-num,inherit)}
-#done .big{font-family:var(--f-msg,inherit)}
+#time,.time.editor{font-family:var(--f-num,inherit);zoom:var(--z-num,1)}
+#done .big{font-family:var(--f-msg,inherit);zoom:var(--z-msg,1)}
+header,.note,#stage .row,#stage .tools,#stage .status,.phead,.panel .sets{zoom:var(--z-ui,1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -342,6 +343,41 @@ main{max-width:1240px;margin:0 auto;padding:6px 24px 28px}
 .mini.pastel b{position:absolute;inset:10px 16px;border-radius:14px;background:#fff}
 .mini.pastel b::before{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:14px;border-radius:6px;background:linear-gradient(90deg,#d9f0cf 0 24%,transparent 24% 26%,#d3eaf6 26% 49%,transparent 49% 51%,#fbf0c2 51% 74%,transparent 74% 76%,#fbdade 76%)}
 .mini.pastel b::after{content:"";position:absolute;left:50%;top:8px;width:30px;height:30px;transform:translateX(-50%);border-radius:50%;border:4px solid #7cc35b}
+/* ===== 넓은 화면(전자칠판 가로 화면): 시계는 왼쪽에 크게, 버튼은 오른쪽에 크게 ===== */
+@media (min-width:1000px) and (min-aspect-ratio:4/3){
+  main{max-width:none;padding:6px 2.5vw 22px}
+  header{max-width:none;padding:16px 2.5vw 0}
+  h1{font-size:26px}
+  header button{min-height:52px;font-size:17px;padding:0 22px}
+  #stage:not(.pip){max-width:min(95vw,1600px);display:grid;grid-template-columns:auto minmax(320px,420px);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(28px,4vw,72px);row-gap:16px;align-items:center;justify-items:stretch;padding:28px clamp(24px,3vw,52px)}
+  #stage:not(.pip) .defs{position:absolute}
+  #stage:not(.pip) .ringwrap{grid-column:1;grid-row:1/5;justify-self:center;width:min(calc(100vh - 175px),58vw,880px)}
+  #stage:not(.pip) .row{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  #stage:not(.pip) .row .go{grid-column:1/-1;min-height:72px;font-size:24px;min-width:0}
+  #stage:not(.pip) .row button{min-height:58px;font-size:18px;padding:0 8px;min-width:0}
+  #stage:not(.pip) .tools{grid-column:2;grid-row:3;display:flex;flex-direction:column;gap:10px;width:100%}
+  #stage:not(.pip) .tools .seg{width:100%;justify-content:space-between}
+  #stage:not(.pip) .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #stage:not(.pip) .quick button{min-height:50px;font-size:17px}
+  #stage:not(.pip) .setter .step{min-height:46px;font-size:16px;min-width:70px}
+  #stage:not(.pip) .setter input{font-size:20px;width:52px;height:46px}
+  #stage:not(.pip) .setter label{font-size:15px}
+  #stage:not(.pip) .status{font-size:max(14px,3cqw)}
+  /* 파스텔: 타일을 오른쪽 칸에 맞게 */
+  .ui-pastel #stage:not(.pip) .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ui-pastel #stage:not(.pip) .quick{display:contents}
+  .ui-pastel #stage:not(.pip) .quick button{min-height:72px;font-size:20px}
+  .ui-pastel #stage:not(.pip) .ringwrap{width:min(calc(100vh - 175px),58vw,880px)}
+  /* 그림 아래 숫자가 있는 모양은 그림을 크게 */
+  #stage:not(.pip):is(.face-pie,.face-sand,.face-water,.face-sun) :is(.f-pie,.scene){width:min(100%,calc(100vh - 380px),620px)!important}
+  #stage:not(.pip):is(.face-pie,.face-bar,.face-sand,.face-water,.face-sun) .time{font-size:clamp(80px,9vw,170px)}
+  #stage:not(.pip).face-bar .ringwrap{width:min(58vw,900px)}
+  #stage:not(.pip).face-num .time{font-size:clamp(140px,17vw,320px)}
+  /* 그림책: 캐릭터도 함께 크게 */
+  .ui-story #mascot{width:min(70vw,720px,calc((100vh - 390px)*1.45));margin-bottom:-40px}
+  .ui-story #stage:not(.pip) .ringwrap{width:min(calc(100vh - 455px),52vw,820px)}
+  .ui-story #stage:not(.pip):is(.face-pie,.face-sand,.face-water,.face-sun) :is(.f-pie,.scene){width:min(100%,calc(100vh - 620px),520px)!important}
+}
 /* 작은 창(PIP) */
 .pipbody{margin:0;height:100vh;display:flex;background:radial-gradient(circle at 15% 0%,var(--m1),transparent 60%),radial-gradient(circle at 100% 100%,var(--m2),transparent 60%),var(--bg)}
 #stage.pip{max-width:none;height:100vh;border-radius:0;border:0;padding:10px;gap:8px;box-shadow:none;justify-content:center;animation:none}
@@ -460,6 +496,10 @@ main{max-width:1240px;margin:0 auto;padding:6px 24px 28px}
 .frow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--track)}
 .frow b{font-size:13.5px}
 .frow select{height:38px;border:1px solid var(--edge);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink);font-size:14px}
+.fsz{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--soft)}
+.fsz input{flex:1;accent-color:var(--g1)}
+.fsz output{min-width:3.2em;text-align:end;color:var(--ink);font-variant-numeric:tabular-nums}
+.fsz .zr{min-height:28px;padding:0 10px;font-size:12px}
 .frow .fprev{grid-column:1/-1;font-size:22px;line-height:1.3;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fontup{justify-content:flex-start;gap:10px;margin-top:10px}
 .fontup label.up{min-height:38px;padding:0 16px;font-size:13.5px}
@@ -493,6 +533,8 @@ main{max-width:1240px;margin:0 auto;padding:6px 24px 28px}
 .snd .row{justify-content:flex-start;gap:6px}
 .warnbox{margin-top:12px;padding:14px;border-radius:16px;background:var(--track)}
 .warnbox .opt:first-child{padding-top:0}
+.endbox{margin:0 0 10px}.endbox>b{font-size:15px}
+.endbox [hidden]{display:none}
 .wmode{margin:10px 0 2px;width:max-content;max-width:100%;background:var(--card)}
 .wmode button{min-height:34px;font-size:13px;color:var(--soft);background:transparent}
 .wmode button[aria-checked=true]{background:var(--ink);color:var(--bg)}
@@ -552,7 +594,7 @@ label.up:focus-within{outline:2px solid var(--g1);outline-offset:2px}
   </div>
   <div class="card" data-tab="look">
     <h2>글꼴</h2>
-    <p>인터넷이 없어도 윈도우에 들어 있는 글꼴로 바꿀 수 있어요. 원하는 글꼴 파일을 올려서 쓸 수도 있어요.</p>
+    <p>인터넷이 없어도 윈도우에 들어 있는 글꼴로 바꿀 수 있어요. 부분마다 글자 크기도 조절하고, 원하는 글꼴 파일을 올려서 쓸 수도 있어요.</p>
     <div class="fontrows" id="fontRows"></div>
     <div class="row fontup"><label class="up">글꼴 파일 올리기<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/*" multiple></label><small class="hint" style="margin:0">ttf, otf, woff, woff2</small></div>
     <ul class="tracks" id="fontList"></ul>
@@ -603,6 +645,13 @@ label.up:focus-within{outline:2px solid var(--g1);outline-offset:2px}
     <h2>소리</h2>
     <p>미리 넣어 둔 소리 중에 고르거나, 원하는 소리가 없으면 mp3·wav 파일을 직접 올리세요.</p>
     <div id="snds"></div>
+    <div class="warnbox endbox">
+      <b>종료 알림음 재생 길이</b>
+      <label class="opt">얼마 동안 <select id="endLen" aria-label="종료 알림음 재생 길이"><option value="0">한 번 (끝까지)</option><option value="3">3초</option><option value="5">5초</option><option value="10">10초</option><option value="15">15초</option><option value="20">20초</option><option value="30">30초</option><option value="60">1분</option></select></label>
+      <div class="opt startat" id="endStartRow"><span>노래 시작 위치</span><div class="seg setter"><label><input id="endM" type="number" min="0" max="99" value="0" aria-label="종료 음악 시작 분">분</label><label><input id="endS" type="number" min="0" max="59" value="0" aria-label="종료 음악 시작 초">초</label></div></div>
+      <label class="opt" id="endFadeRow">점점 작아지기 <input type="range" id="endFade" min="0" max="5" step="1" value="2"><output id="endFadeOut">마지막 2초</output></label>
+      <small class="hint">올린 음악은 시작 위치부터 정한 길이만큼 나오고 끝에서 서서히 작아져요. 기본 소리는 그 길이만큼 되풀이돼요. 재설정·되돌리기·초기화·일시정지를 누르면 바로 꺼져요.</small>
+    </div>
     <label class="opt">음량 <input type="range" id="vol" min="0" max="1" step="0.05" value="0.8"></label>
     <div class="warnbox">
       <label class="opt"><input type="checkbox" id="tickOn" checked> <b>종료 경고음 내기</b></label>
@@ -845,17 +894,19 @@ $('addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('newMsg'
 const urls={},names={};let ac=null,db=null;
 function unlockAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 /* 소리 만들기 도구: 음(tone)과 잡음(noise) */
+const SFX={audios:new Set(),nodes:new Set(),timers:new Set()};
+function track(n){SFX.nodes.add(n);n.onended=()=>SFX.nodes.delete(n);return n}
 function tone(f,at,dur,type='sine',lv=1,f2=0){
   if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32*S.vol*lv,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.05);
+  o.connect(g).connect(ac.destination);track(o);o.start(t);o.stop(t+dur+.05);
 }
 function noise(at,dur,freq=1500,lv=1){
   if(!ac)return;const t=ac.currentTime+at,n=Math.floor(ac.sampleRate*dur),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
   for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;
   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
-  s.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=.9*S.vol*lv;s.connect(f).connect(g).connect(ac.destination);s.start(t);
+  s.buffer=b;f.type='bandpass';f.frequency.value=freq;g.gain.value=.9*S.vol*lv;s.connect(f).connect(g).connect(ac.destination);track(s);s.start(t);
 }
 const bell=(f,at,dur=2.2)=>{tone(f,at,dur,'sine',1);tone(f*2.76,at,dur*.5,'sine',.35);tone(f*5.4,at,dur*.25,'sine',.15)};
 const notes=(list,type,lv)=>list.forEach(([f,at,dur])=>tone(f,at,dur,type,lv));
@@ -882,20 +933,40 @@ const PRESETS={
 const DEF_PICK={start:'dingdong',end:'chime',tick:'bomb'};
 S.snd=Object.assign({},DEF_PICK,ls.get('snd',{}));
 if(!ls.get('bombSet',false)){if(S.snd.tick==='tick')S.snd.tick='bomb';ls.set('snd',S.snd);ls.set('bombSet',true)}
+/* 모든 효과음 끄기 (재설정·멈추기·되돌리기·초기화 때) */
+function stopSfx(){
+  SFX.audios.forEach(a=>{try{a.pause()}catch(e){}});SFX.audios.clear();
+  SFX.nodes.forEach(n=>{try{n.stop(0)}catch(e){}});SFX.nodes.clear();
+  SFX.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});SFX.timers.clear();
+}
+S.endp=Object.assign({len:0,start:0,fade:2},ls.get('endp',{}));
 function play(k){
   const p=S.snd[k];
-  if(p==='file'&&urls[k]){try{const a=new Audio(urls[k]);a.volume=S.vol;a.play().catch(()=>{})}catch(e){}return}
-  (PRESETS[p]||PRESETS[DEF_PICK[k]])[1]();
+  const isEnd=k==='end',len=isEnd?S.endp.len:0;
+  if(p==='file'&&urls[k]){try{
+    const a=new Audio(urls[k]);a.volume=S.vol;SFX.audios.add(a);a.addEventListener('ended',()=>SFX.audios.delete(a));
+    if(isEnd){
+      const go=()=>{try{a.currentTime=Math.min(S.endp.start,Math.max(0,(a.duration||1e9)-.5))}catch(e){}};
+      a.readyState>=1?go():a.addEventListener('loadedmetadata',go,{once:true});
+      if(len>0){const t0=Date.now(),L=len*1000,F=S.endp.fade*1000;
+        const iv=setInterval(()=>{const r=L-(Date.now()-t0);a.volume=Math.max(0,Math.min(1,S.vol*(F>0&&r<F?Math.max(0,r/F):1)));if(r<=0){a.pause();clearInterval(iv);SFX.timers.delete(iv);SFX.audios.delete(a)}},100);SFX.timers.add(iv)}
+    }
+    a.play().catch(()=>{})}catch(e){}return}
+  const fn=(PRESETS[p]||PRESETS[DEF_PICK[k]])[1];fn();
+  /* 기본 소리는 정한 길이만큼 되풀이해요 */
+  if(isEnd&&len>3.2){let n=1;const iv=setInterval(()=>{if(n*3.2+3>len){clearInterval(iv);SFX.timers.delete(iv);return}n++;fn()},3200);SFX.timers.add(iv)}
 }
 function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('kidTimer',3);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('fonts'))d.createObjectStore('fonts',{keyPath:'id'});if(!d.objectStoreNames.contains('snd'))d.createObjectStore('snd');if(!d.objectStoreNames.contains('bgm'))d.createObjectStore('bgm',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})}
 function tx(mode,fn){return new Promise((ok,no)=>{if(!db)return ok();const t=db.transaction('snd',mode),st=t.objectStore('snd'),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
 const sndsEl=$('snds');
 function renderSnds(){
+  const eb=document.querySelector('.endbox');if(eb&&sndsEl.contains(eb))sndsEl.after(eb); /* 다시 그리기 전에 잠깐 빼 두기 */
   for(const k in S.snd)if(S.snd[k]==='file'&&!urls[k])S.snd[k]=DEF_PICK[k];
   ls.set('snd',S.snd);
   const opts=k=>Object.entries(PRESETS).map(([v,[n]])=>`<option value="${v}"${S.snd[k]===v?' selected':''}>${n}</option>`).join('');
   sndsEl.innerHTML=SLOTS.map(([k,n,d])=>`<div class="snd" data-slot="${k}"><div class="sndh"><b>${n}</b><small>${d}</small></div>
     <div class="row sndrow"><select data-s="${k}" aria-label="${n} 고르기"><optgroup label="미리 넣어 둔 소리">${opts(k)}</optgroup>${names[k]?`<optgroup label="내가 올린 소리"><option value="file"${S.snd[k]==='file'?' selected':''}>${esc(names[k])}</option></optgroup>`:''}</select><button data-p="${k}" aria-label="${n} 들어 보기">▶ 듣기</button><label class="up">${names[k]?'다른 파일':'파일 올리기'}<input type="file" accept="audio/*" data-k="${k}"></label>${names[k]?`<button data-x="${k}">파일 지우기</button>`:''}</div></div>`).join('');
+  if(eb){const es=sndsEl.querySelector('[data-slot=end]');if(es)es.after(eb)} /* 종료 알림음 바로 밑에 두기 */
 }
 sndsEl.addEventListener('change',async e=>{
   const s=e.target.dataset.s;
@@ -983,8 +1054,8 @@ const BGM={
       if(FP.load()){if(fresh){const go=()=>{try{FP.a.currentTime=Math.min(S.bgm.startAt,Math.max(0,(FP.a.duration||1e9)-1))}catch(e){}};FP.a.readyState>=1?go():FP.a.addEventListener('loadedmetadata',go,{once:true})}FP.a.play().catch(()=>{})}}
     else{YT_.want=fresh?'fresh':'play';if(YT_.ready)this.ytGo()}},
   ytGo(){try{if(YT_.want==='fresh')YT_.p.seekTo(S.bgm.startAt,true);YT_.p.playVideo();YT_.want='play'}catch(e){}},
-  pause(){WARN.pause();FP.a.pause();YT_.want='pause';if(YT_.ready)try{YT_.p.pauseVideo()}catch(e){}},
-  stop(){WARN.stop();FP.a.pause();bStopped=true;YT_.want='stop';if(YT_.ready)try{YT_.p.pauseVideo()}catch(e){}this.level(true)},
+  pause(){stopSfx();WARN.pause();FP.a.pause();YT_.want='pause';if(YT_.ready)try{YT_.p.pauseVideo()}catch(e){}},
+  stop(){stopSfx();WARN.stop();FP.a.pause();bStopped=true;YT_.want='stop';if(YT_.ready)try{YT_.p.pauseVideo()}catch(e){}this.level(true)},
   level(full){const v=S.bgm.vol*(full?1:fadeLevel());FP.a.volume=Math.max(0,Math.min(1,v));if(YT_.ready)try{YT_.p.setVolume(Math.round(v*100))}catch(e){}}
 };
 /* 볼륨이 부드럽게 변하도록 음악이 나오는 동안 자주 맞춰요 */
@@ -1035,6 +1106,18 @@ const vol=$('vol'),tick=$('tickOn');
 vol.value=S.vol;tick.checked=S.tickOn;
 vol.addEventListener('input',()=>{S.vol=+vol.value;ls.set('vol',S.vol)});
 tick.addEventListener('change',()=>{S.tickOn=tick.checked;ls.set('tickOn',S.tickOn)});
+function renderEndp(){
+  $('endLen').value=String(S.endp.len);$('endM').value=Math.floor(S.endp.start/60);$('endS').value=S.endp.start%60;$('endFade').value=S.endp.fade;
+  $('endFadeOut').textContent=S.endp.fade?`마지막 ${S.endp.fade}초`:'바로 멈춤';
+  const file=S.snd.end==='file';$('endStartRow').hidden=!file;$('endFadeRow').hidden=!file||!S.endp.len;
+}
+const saveE=()=>ls.set('endp',S.endp);
+$('endLen').addEventListener('change',e=>{S.endp.len=+e.target.value;saveE();renderEndp()});
+const setEStart=()=>{S.endp.start=Math.max(0,(+$('endM').value||0)*60+Math.min(59,+$('endS').value||0));saveE()};
+$('endM').addEventListener('input',setEStart);$('endS').addEventListener('input',setEStart);
+$('endFade').addEventListener('input',e=>{S.endp.fade=+e.target.value;saveE();renderEndp()});
+for(const ev of ['change','click'])document.getElementById('snds').addEventListener(ev,()=>setTimeout(renderEndp,50));
+renderEndp();
 S.tickSec=ls.get('tickSec',10);S.tickBoost=ls.get('tickBoost',true);
 function renderWarn(){
   const music=S.warn.mode==='music';
@@ -1065,7 +1148,7 @@ $('wmTest').addEventListener('click',()=>{
 $('tickSec').value=String(S.tickSec);$('tickBoost').checked=S.tickBoost;
 $('tickSec').addEventListener('change',e=>{S.tickSec=+e.target.value;ls.set('tickSec',S.tickSec)});
 $('tickBoost').addEventListener('change',e=>{S.tickBoost=e.target.checked;ls.set('tickBoost',S.tickBoost)});
-(async()=>{try{db=await idb();for(const [k] of SLOTS){const v=await tx('readonly',s=>s.get(k));if(v&&v.blob){urls[k]=URL.createObjectURL(v.blob);names[k]=v.name}}}catch(e){db=null}renderSnds();try{const v=await tx('readonly',st=>st.get('wm'));if(v&&v.blob){WM.url=URL.createObjectURL(v.blob);WM.name=v.name;WM.a.src=WM.url}}catch(e){}renderWarn();try{const all=await txb('readonly',st=>st.getAll());if(all){FP.list=all;FP.reorder();renderTracks()}}catch(e){}setupYt()})();
+(async()=>{try{db=await idb();for(const [k] of SLOTS){const v=await tx('readonly',s=>s.get(k));if(v&&v.blob){urls[k]=URL.createObjectURL(v.blob);names[k]=v.name}}}catch(e){db=null}renderSnds();renderEndp();try{const v=await tx('readonly',st=>st.get('wm'));if(v&&v.blob){WM.url=URL.createObjectURL(v.blob);WM.name=v.name;WM.a.src=WM.url}}catch(e){}renderWarn();try{const all=await txb('readonly',st=>st.getAll());if(all){FP.list=all;FP.reorder();renderTracks()}}catch(e){}setupYt()})();
 
 /* ---------- 작은 창으로 띄우기 (Document Picture-in-Picture) ---------- */
 async function pin(){
@@ -1119,16 +1202,21 @@ const FALLBACK='"Malgun Gothic","맑은 고딕",system-ui,sans-serif';
 const BUILTIN=[['pretendard','프리텐다드 (인터넷 연결 시)','"Pretendard Variable",Pretendard'],['malgun','맑은 고딕','"Malgun Gothic","맑은 고딕"'],['gulim','굴림','Gulim,"굴림"'],['dotum','돋움','Dotum,"돋움"'],['batang','바탕','Batang,"바탕"'],['gungsuh','궁서','Gungsuh,"궁서"'],['segoe','Segoe UI (숫자용)','"Segoe UI"'],['arialblack','Arial Black (굵은 숫자)','"Arial Black"'],['impact','Impact (좁고 굵은 숫자)','Impact'],['consolas','Consolas (네모난 숫자)','Consolas'],['georgia','Georgia (멋스러운 숫자)','Georgia']];
 const FTARGETS=[['ui','화면 전체','우리 반 타이머 설정'],['num','시계 숫자','05:00'],['msg','끝날 때 문장','자리에 앉으세요.']];
 S.fonts=Object.assign({ui:'pretendard',num:'same',msg:'same'},ls.get('fonts',{}));
+S.fsize=Object.assign({ui:100,num:100,msg:100},ls.get('fsize',{}));
 const upFonts=[]; /* {id,name,buf} */
 const faceNames={};
 const fam=key=>{if(key==='same')return null;const b=BUILTIN.find(x=>x[0]===key);if(b)return b[2]+','+FALLBACK;const u=upFonts.find(x=>x.id===key);return u?`"kf-${u.id}",${FALLBACK}`:null};
 function regFont(u,docs){for(const d of docs){try{const W=d.defaultView;const f=new W.FontFace('kf-'+u.id,u.buf.slice(0));d.fonts.add(f);f.load().catch(()=>{})}catch(e){}}}
 function applyFonts(){
-  for(const d of [document,pipW&&pipW.document])if(d)for(const [t] of FTARGETS){const v=fam(S.fonts[t]);if(v)d.documentElement.style.setProperty('--f-'+t,v);else d.documentElement.style.removeProperty('--f-'+t)}
+  for(const d of [document,pipW&&pipW.document])if(d)for(const [t] of FTARGETS){const v=fam(S.fonts[t]);if(v)d.documentElement.style.setProperty('--f-'+t,v);else d.documentElement.style.removeProperty('--f-'+t);d.documentElement.style.setProperty('--z-'+t,S.fsize[t]/100)}
   const opts=(t,sel)=>(t!=='ui'?`<option value="same"${sel==='same'?' selected':''}>화면 글꼴과 같게</option>`:'')+`<optgroup label="컴퓨터에 들어 있는 글꼴">${BUILTIN.map(([k,n])=>`<option value="${k}"${sel===k?' selected':''}>${n}</option>`).join('')}</optgroup>`+(upFonts.length?`<optgroup label="내가 올린 글꼴">${upFonts.map(u=>`<option value="${u.id}"${sel===u.id?' selected':''}>${esc(u.name)}</option>`).join('')}</optgroup>`:'');
-  $('fontRows').innerHTML=FTARGETS.map(([t,n,sample])=>`<div class="frow"><b>${n}</b><select data-f="${t}" aria-label="${n} 글꼴">${opts(t,S.fonts[t])}</select><div class="fprev" style="font-family:${(fam(S.fonts[t])||fam(S.fonts.ui)||'inherit').replace(/"/g,"'")}">${sample}</div></div>`).join('');
+  $('fontRows').innerHTML=FTARGETS.map(([t,n,sample])=>`<div class="frow"><b>${n}</b><select data-f="${t}" aria-label="${n} 글꼴">${opts(t,S.fonts[t])}</select><label class="fsz">크기 <input type="range" min="${t==='ui'?80:60}" max="${t==='ui'?130:150}" step="5" value="${S.fsize[t]}" data-z="${t}" aria-label="${n} 글자 크기"><output>${S.fsize[t]}%</output><button type="button" data-zr="${t}" class="zr">기본</button></label><div class="fprev" style="font-size:${22*S.fsize[t]/100}px;font-family:${(fam(S.fonts[t])||fam(S.fonts.ui)||'inherit').replace(/"/g,"'")}">${sample}</div></div>`).join('');
   $('fontList').innerHTML=upFonts.map(u=>`<li><span>${esc(u.name)}</span><button data-fdel="${u.id}">지우기</button></li>`).join('');
 }
+$('fontRows').addEventListener('input',e=>{const t=e.target.dataset.z;if(!t)return;S.fsize[t]=+e.target.value;ls.set('fsize',S.fsize);
+  e.target.nextElementSibling.textContent=S.fsize[t]+'%';const pv=e.target.closest('.frow').querySelector('.fprev');pv.style.fontSize=(22*S.fsize[t]/100)+'px';
+  for(const d of [document,pipW&&pipW.document])if(d)d.documentElement.style.setProperty('--z-'+t,S.fsize[t]/100)});
+$('fontRows').addEventListener('click',e=>{const t=e.target.dataset.zr;if(!t)return;S.fsize[t]=100;ls.set('fsize',S.fsize);applyFonts()});
 $('fontRows').addEventListener('change',e=>{const t=e.target.dataset.f;if(!t)return;S.fonts[t]=e.target.value;ls.set('fonts',S.fonts);applyFonts()});
 function fdb(mode,fn){return idb().then(d=>new Promise((ok,no)=>{const t=d.transaction('fonts',mode),r=fn(t.objectStore('fonts'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)}))}
 $('fontFile').addEventListener('change',async e=>{

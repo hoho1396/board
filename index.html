@@ -227,9 +227,12 @@ body.teacher #tbtn{opacity:1;background:var(--acc);color:#fff}
 #tov{position:fixed;inset:0;z-index:85;background:color-mix(in srgb,var(--ink) 55%,transparent);display:flex;align-items:center;justify-content:center;padding:2vh 2vw}
 #tov.hid{display:none}
 #tov .tbox{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-#tov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#tovClose{position:absolute;top:14px;right:16px;z-index:2}
-#tovMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2em;font-size:clamp(18px,1.6vw,30px);color:var(--ink);line-height:1.6;word-break:keep-all}
+#tov .tbar{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:12px;padding:0 14px 0 22px;background:var(--card);border-bottom:2px solid var(--line);z-index:2}
+#tov .tbar b{font-size:20px;color:var(--ink)}#tov .tbar .tnote{color:var(--mid);font-size:14px}
+#tov .tbar .zx{margin-left:auto;position:static!important;min-height:0!important;height:40px!important;padding:0 16px!important;font-size:16px!important;transform:none!important}
+#tov iframe{position:absolute;left:0;right:0;bottom:0;top:56px;width:100%;height:calc(100% - 56px);border:0}
+
+#tovMsg{position:absolute;inset:56px 0 0 0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2em;font-size:clamp(18px,1.6vw,30px);color:var(--ink);line-height:1.6;word-break:keep-all}
 #tovMsg.hid{display:none}
 #fxCv{position:fixed;inset:0;width:100vw;height:100vh;z-index:120;pointer-events:none;display:none}
 #fxMsg{position:fixed;inset:0;z-index:121;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -635,7 +638,7 @@ body.layedit .laybar{display:flex}
 </section>
 </div>
 </main>
-<div id="tov" class="hid" role="dialog" aria-modal="true" aria-label="타이머"><div class="tbox"><button class="zx" id="tovClose" aria-label="타이머 닫기">닫기 ✕</button><div id="tovMsg" class="hid"></div></div></div>
+<div id="tov" class="hid" role="dialog" aria-modal="true" aria-label="타이머"><div class="tbox"><div class="tbar"><b>⏱ 타이머</b><span class="tnote">닫아도 타이머는 계속 돌아가요</span><button class="zx" id="tovClose" aria-label="타이머 닫기">닫기 ✕</button></div><div id="tovMsg" class="hid"></div></div></div>
 <canvas id="fxCv" aria-hidden="true"></canvas><div id="fxMsg" class="hid" role="status"><div class="fxIn"><div class="fxT"></div><div class="fxS"></div></div></div>
 <div id="aov" class="hid" role="dialog" aria-modal="true" aria-label="알림 크게 보기"><div class="nbox"><div class="nhead"><h3>알림</h3><button class="zx" id="aovClose" style="margin-left:auto" aria-label="닫기">닫기 ✕</button></div><div class="nlist" id="aovB"></div></div></div>
 <div class="c memo redit hid" id="memoCard" role="dialog" aria-modal="true" aria-labelledby="memoT"><div class="mmhead"><h2><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg><span id="memoT">글쓰기</span></h2><span class="hint" id="memoN" style="margin:0"></span></div>
